@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pay to Faizan</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #1f4037, #99f2c8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+
+    h1 {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .payment-box {
+      background: white;
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+
+    .amount {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+      transition: color 0.3s ease;
+    }
+
+    .coupon-button {
+      background: #ff6b6b;
+      color: white;
+      padding: 15px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .coupon-button:hover {
+      background: #ee5253;
+    }
+
+    .coupon-button::after {
+      content: "";
+      background: rgba(255, 255, 255, 0.3);
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      transform: skewX(-20deg);
+      transition: left 0.5s;
+    }
+
+    .coupon-button:hover::after {
+      left: 100%;
+    }
+
+    .flash {
+      animation: flashAnim 0.6s ease-in-out;
+    }
+
+    @keyframes flashAnim {
+      0% { background-color: #dff9fb; }
+      50% { background-color: #c7ecee; }
+      100% { background-color: white; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pay to Faizan</h1>
+
+  <div class="payment-box" id="box">
+    <div class="amount" id="amount">₹1500</div>
+    <button class="coupon-button" onclick="applyCoupon()">Apply FAIZAN300 Coupon Code</button>
+  </div>
+
+  <script>
+    let couponApplied = false;
+
+    function applyCoupon() {
+      if (couponApplied) return;
+
+      const amountElem = document.getElementById('amount');
+      const boxElem = document.getElementById('box');
+
+      let currentAmount = 1500;
+      const discountedAmount = 1200;
+
+      const step = () => {
+        if (currentAmount > discountedAmount) {
+          currentAmount -= 10;
+          amountElem.textContent = `₹${currentAmount}`;
+          requestAnimationFrame(step);
+        } else {
+          amountElem.textContent = `₹${discountedAmount}`;
+          boxElem.classList.add('flash');
+        }
+      };
+
+      requestAnimationFrame(step);
+      couponApplied = true;
+    }
+  </script>
+
+</body>
+</html>

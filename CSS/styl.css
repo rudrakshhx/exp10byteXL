@@ -1,0 +1,56 @@
+*{
+    padding:0px;
+    margin: 0px;
+    
+}
+a{
+    text-decoration: none;
+    color: white;
+    margin: 200px;
+    margin-left: 0;
+    margin-top: 100px;
+}
+#navbar{
+height:60px;
+background-color: black;
+margin: ;
+}
+#logo{
+    font-size: 25px;
+    color: red;
+}
+#searchbar{
+color: blue;
+}
+button{
+    background-color: yellowgreen;
+}
+
+#box1, #box2, #box3, #box4, #box5 {
+    margin-top: 5px;
+    height: 100px;
+    width: 100px;
+    display: inline-block;
+    border: 2px solid black;
+}
+
+#box1{
+    position: static;
+    background-color: aqua;
+}
+#box2{
+    position:relative;
+    background-color: blueviolet;
+}
+#box3{
+    position: absolute;
+    background-color: yellowgreen;
+}
+#box4{
+    position: fixed;
+    background-color: cadetblue;
+}
+#box5{
+    position: sticky;
+    background-color: violet;
+}

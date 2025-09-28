@@ -1,0 +1,42 @@
+body{
+    text-align: center;
+}
+
+div{
+height: 100px;
+width: 100px;
+display: inline-block;
+border: 2px solid black;
+}
+
+#container{
+    width: 800px;
+    height: 200px;
+    
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: space-around;
+    align-items: end;
+    k
+}
+
+#box1{
+    background-color: blue;
+}
+
+#box2{
+    background-color: blueviolet;
+}
+
+#box3{
+    background-color: yellow;
+}
+
+#box4{
+    background-color: tomato;
+}
+
+#box5{
+    background-color: violet;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple SVG Drawing Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+    }
+    #controls {
+      margin-bottom: 10px;
+    }
+    button, input {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+    svg {
+      border: 1px solid black;
+      background: white;
+      width: 800px;
+      height: 500px;
+    }
+  </style>
+</head>
+<body>
+  <h2>SVG Drawing Tool</h2>
+  <div id="controls">
+    <button onclick="setMode('pen')">Pen</button>
+    <button onclick="setMode('line')">Line</button>
+    <button onclick="setMode('rect')">Rect</button>
+    <input type="color" id="color" value="#000000">
+    <input type="number" id="width" value="2" min="1" max="10"> px
+    <button onclick="undo()">Undo</button>
+    <button onclick="clearAll()">Clear</button>
+  </div>
+
+  <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+    <g id="layer"></g>
+  </svg>
+
+  <script>
+    let mode = "pen";
+    let drawing = false;
+    let current = null;
+    let start = {x:0, y:0};
+
+    const svg = document.getElementById("canvas");
+    const layer = document.getElementById("layer");
+
+    function setMode(m){ mode = m; }
+
+    function getPoint(evt){
+      const rect = svg.getBoundingClientRect();
+      return {x: evt.clientX - rect.left, y: evt.clientY - rect.top};
+    }
+
+    svg.addEventListener("mousedown", e => {
+      drawing = true;
+      const p = getPoint(e);
+      start = p;
+      const col = document.getElementById("color").value;
+      const w = document.getElementById("width").value;
+
+      if(mode === "pen"){
+        current = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        current.setAttribute("d", `M${p.x},${p.y}`);
+      } else if(mode === "line"){
+        current = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        current.setAttribute("x1", p.x);
+        current.setAttribute("y1", p.y);
+        current.setAttribute("x2", p.x);
+        current.setAttribute("y2", p.y);
+      } else if(mode === "rect"){
+        current = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        current.setAttribute("x", p.x);
+        current.setAttribute("y", p.y);
+        current.setAttribute("width", 0);
+        current.setAttribute("height", 0);
+      }
+
+      current.setAttribute("stroke", col);
+      current.setAttribute("stroke-width", w);
+      current.setAttribute("fill", "none");
+      layer.appendChild(current);
+    });
+
+    svg.addEventListener("mousemove", e => {
+      if(!drawing || !current) return;
+      const p = getPoint(e);
+
+      if(mode === "pen"){
+        let d = current.getAttribute("d");
+        current.setAttribute("d", d + ` L${p.x},${p.y}`);
+      } else if(mode === "line"){
+        current.setAttribute("x2", p.x);
+        current.setAttribute("y2", p.y);
+      } else if(mode === "rect"){
+        const x = Math.min(start.x, p.x);
+        const y = Math.min(start.y, p.y);
+        const w = Math.abs(p.x - start.x);
+        const h = Math.abs(p.y - start.y);
+        current.setAttribute("x", x);
+        current.setAttribute("y", y);
+        current.setAttribute("width", w);
+        current.setAttribute("height", h);
+      }
+    });
+
+    svg.addEventListener("mouseup", () => { drawing = false; current = null; });
+    svg.addEventListener("mouseleave", () => { drawing = false; current = null; });
+
+    function undo(){
+      if(layer.lastChild) layer.removeChild(layer.lastChild);
+    }
+
+    function clearAll(){
+      while(layer.firstChild) layer.removeChild(layer.firstChild);
+    }
+  </script>
+</body>
+</html>
+ 

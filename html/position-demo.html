@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --card-color: #f5f5f5;
+    }
+
+    body.dark-theme {
+      --bg-color: #1e1e1e;
+      --text-color: #ffffff;
+      --card-color: #2c2c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-areas: 
+        "sidebar header"
+        "sidebar main";
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 60px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background-color: var(--card-color);
+      padding: 1rem;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 1rem;
+    }
+
+    .sidebar a {
+      display: block;
+      margin: 0.5rem 0;
+      text-decoration: none;
+      color: var(--text-color);
+    }
+
+    .header {
+      grid-area: header;
+      background-color: var(--card-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+    }
+
+    .main {
+      grid-area: main;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--card-color);
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    #themeToggle {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: var(--text-color);
+      color: var(--bg-color);
+    }
+
+    #themeToggle:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Dashboard</h2>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Users</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+      </nav>
+    </aside>
+
+    <header class="header">
+      <h1>Admin Panel</h1>
+      <button id="themeToggle">🌙 Toggle Theme</button>
+    </header>
+
+    <main class="main">
+      <div class="card">📊 Analytics</div>
+      <div class="card">👥 Users</div>
+      <div class="card">💬 Messages</div>
+      <div class="card">⚙️ Settings</div>
+    </main>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+
+      const isDark = document.body.classList.contains("dark-theme");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-theme");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+.div1{
+    @media (min-width: 300px) {
+        background-color: lightblue;
+        
+    }
+}
+.div2{
+    @media (max-width: 300px) {
+        background-color: lightgreen;
+        
+    }
+}
+
+.div3{
+    @media (min-width: 300px) and (max-width: 400px) {
+        background-color: lightpink;
+        
+    }
+}
+
+div{
+    height: 200px
+    width: 200px;
+    border: 1px solid black;
+}
